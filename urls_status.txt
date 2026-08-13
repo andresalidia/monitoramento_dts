@@ -1,0 +1,5 @@
+Cuiabá=https://onair.radioapi.io/ingest/redematogrossense/centroamericafmeasy?format=pulsar&key=HJsc8e9YVXIZIxCkRsOhQ&cid=2098
+Morena=https://onair.radioapi.io/ingest/redematogrossense/morenafm?format=pulsar&key=HJsc8e9YVXIZIxCkRsOhQ&cid=54141
+Sorriso=https://onair.radioapi.io/ingest/redematogrossense/centroamericafmhitssorriso?format=pulsar&key=HJsc8e9YVXIZIxCkRsOhQ&cid=2100
+Rondonópolis=https://onair.radioapi.io/ingest/redematogrossense/centroamericafmeasyrondopolis?format=pulsar&key=HJsc8e9YVXIZIxCkRsOhQ&cid=42121
+Caceres=https://onair.radioapi.io/ingest/redematogrossense/centroamericafmhitscaceres?format=pulsar&key=HJsc8e9YVXIZIxCkRsOhQ&cid=2912
