@@ -7,9 +7,7 @@
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&display=swap');
 
-        * {
-            box-sizing: border-box;
-        }
+        * { box-sizing: border-box; }
 
         body {
             background: #060913; 
@@ -25,7 +23,6 @@
             overflow: hidden;
         }
 
-        /* Título Principal para TV */
         .header-title {
             text-align: center;
             font-size: 2.2vw;
@@ -35,11 +32,8 @@
             text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
         }
 
-        .header-title span {
-            color: #4b72ef;
-        }
+        .header-title span { color: #4b72ef; }
 
-        /* Container principal dimensionado para telas de TV (16:9) */
         .monitor-container {
             display: flex;
             flex-direction: column;
@@ -50,22 +44,10 @@
             justify-content: center;
         }
 
-        /* Linhas */
-        .row {
-            display: flex;
-            gap: 1.8vw;
-            width: 100%;
-        }
+        .row { display: flex; gap: 1.8vw; width: 100%; }
+        .row-top { justify-content: space-between; }
+        .row-bottom { justify-content: space-between; }
 
-        .row-top {
-            justify-content: space-between;
-        }
-
-        .row-bottom {
-            justify-content: space-between;
-        }
-
-        /* Estilo Profissional de Vídeo/Vidro Fosco sem bordas agressivas */
         .card, .card-bottom {
             background: rgba(255, 255, 255, 0.05); 
             backdrop-filter: blur(16px);
@@ -78,19 +60,9 @@
             flex-direction: column;
         }
 
-        /* 3 Cards de cima */
-        .card {
-            padding: 1.4vw;
-            width: calc(33.333% - 1.2vw);
-        }
+        .card { padding: 1.4vw; width: calc(33.333% - 1.2vw); }
+        .card-bottom { padding: 1.8vw; width: calc(50% - 1vw); }
 
-        /* 2 Cards de baixo assimétricos e maiores */
-        .card-bottom {
-            padding: 1.8vw;
-            width: calc(50% - 1vw);
-        }
-
-        /* Títulos das Cidades */
         .card-title {
             text-align: center;
             font-size: 1.3vw;
@@ -101,12 +73,8 @@
             color: #d0d7ff;
         }
 
-        .card-bottom .card-title {
-            font-size: 1.6vw;
-            margin-bottom: 1.6vh;
-        }
+        .card-bottom .card-title { font-size: 1.6vw; margin-bottom: 1.6vh; }
 
-        /* Corpo do Card */
         .card-body {
             display: flex;
             gap: 1.5vw;
@@ -114,7 +82,6 @@
             flex-grow: 1;
         }
 
-        /* Capas de Álbum Otimizadas para TV */
         .card-img {
             width: 8.5vw;
             height: 8.5vw;
@@ -124,12 +91,8 @@
             border: 1px solid rgba(255, 255, 255, 0.15);
         }
 
-        .card-bottom .card-img {
-            width: 11vw;
-            height: 11vw;
-        }
+        .card-bottom .card-img { width: 11vw; height: 11vw; }
 
-        /* Informações de texto */
         .card-info {
             display: flex;
             flex-direction: column;
@@ -138,15 +101,9 @@
             justify-content: center;
         }
 
-        .card-bottom .card-info {
-            gap: 1.4vh;
-        }
+        .card-bottom .card-info { gap: 1.4vh; }
 
-        .info-row {
-            display: flex;
-            flex-direction: column;
-            gap: 0.2vh;
-        }
+        .info-row { display: flex; flex-direction: column; gap: 0.2vh; }
 
         .info-row .label {
             color: #8fa3ff;
@@ -155,9 +112,7 @@
             letter-spacing: 0.5px;
         }
 
-        .card-bottom .info-row .label {
-            font-size: 1.05vw;
-        }
+        .card-bottom .info-row .label { font-size: 1.05vw; }
 
         .info-row .value {
             color: #ffffff;
@@ -168,11 +123,8 @@
             line-height: 1.2;
         }
 
-        .card-bottom .info-row .value {
-            font-size: 1.35vw;
-        }
+        .card-bottom .info-row .value { font-size: 1.35vw; }
 
-        /* Rodapé de status discreto para TV */
         .tv-footer {
             font-size: 0.75vw;
             color: rgba(255, 255, 255, 0.4);
@@ -196,15 +148,15 @@
                     <div class="card-info">
                         <div class="info-row">
                             <span class="label">Status</span>
-                            <span class="value" style="color: #4ade80;"></span>
+                            <span class="value"><label id="status-sorriso">Carregando...</label></span>
                         </div>
                         <div class="info-row">
-                            <span class="label">Música</span>
-                            <span class="value" style="font-size: 0.95vw;">Centro América FM Sorriso</span>
+                            <span class="label">Data</span>
+                            <span class="value" style="font-size: 0.95vw;"><label id="data-sorriso">--</label></span>
                         </div>
                         <div class="info-row">
-                            <span class="label">Artista</span>
-                            <span class="value" style="font-size: 0.95vw;">Centro América FM Sorriso</span>
+                            <span class="label">Hora</span>
+                            <span class="value" style="font-size: 0.95vw;"><label id="hora-sorriso">--</label></span>
                         </div>
                     </div>
                 </div>
@@ -218,15 +170,15 @@
                     <div class="card-info">
                         <div class="info-row">
                             <span class="label">Status</span>
-                            <span class="value" style="color: #4ade80;">Playing...</span>
+                            <span class="value"><label id="status-caceres">Carregando...</label></span>
                         </div>
                         <div class="info-row">
-                            <span class="label">Música</span>
-                            <span class="value">PLEASE FORGIVE ME</span>
+                            <span class="label">Data</span>
+                            <span class="value"><label id="data-caceres">--</label></span>
                         </div>
                         <div class="info-row">
-                            <span class="label">Artista</span>
-                            <span class="value">BRYAN ADAMS</span>
+                            <span class="label">Hora</span>
+                            <span class="value"><label id="hora-caceres">--</label></span>
                         </div>
                     </div>
                 </div>
@@ -240,22 +192,22 @@
                     <div class="card-info">
                         <div class="info-row">
                             <span class="label">Status</span>
-                            <span class="value" style="color: #4ade80;">Playing...</span>
+                            <span class="value"><label id="status-rondonopolis">Carregando...</label></span>
                         </div>
                         <div class="info-row">
-                            <span class="label">Música</span>
-                            <span class="value">LUCKY</span>
+                            <span class="label">Data</span>
+                            <span class="value"><label id="data-rondonopolis">--</label></span>
                         </div>
                         <div class="info-row">
-                            <span class="label">Artista</span>
-                            <span class="value" style="font-size: 0.95vw;">Jason Mraz / Colbie Caillat</span>
+                            <span class="label">Hora</span>
+                            <span class="value" style="font-size: 0.95vw;"><label id="hora-rondonopolis">--</label></span>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- LINHA DE BAIXO (2 Cards Assimétricos Maiores) -->
+        <!-- LINHA DE BAIXO (2 Cards) -->
         <div class="row row-bottom">
             <!-- Cuiabá -->
             <div class="card-bottom">
@@ -265,15 +217,15 @@
                     <div class="card-info">
                         <div class="info-row">
                             <span class="label">Status</span>
-                            <span class="value" style="color: #4ade80;">Playing...</span>
+                            <span class="value"><label id="status-cuiaba">Carregando...</label></span>
                         </div>
                         <div class="info-row">
-                            <span class="label">Música</span>
-                            <span class="value">DO YOU REMEMBER</span>
+                            <span class="label">Data</span>
+                            <span class="value"><label id="data-cuiaba">--</label></span>
                         </div>
                         <div class="info-row">
-                            <span class="label">Artista</span>
-                            <span class="value">PHIL COLLINS</span>
+                            <span class="label">Hora</span>
+                            <span class="value"><label id="hora-cuiaba">--</label></span>
                         </div>
                     </div>
                 </div>
@@ -287,15 +239,15 @@
                     <div class="card-info">
                         <div class="info-row">
                             <span class="label">Status</span>
-                            <span class="value" style="color: #4ade80;">Playing...</span>
+                            <span class="value"><label id="status-morena">Carregando...</label></span>
                         </div>
                         <div class="info-row">
-                            <span class="label">Música</span>
-                            <span class="value">WHAT'S ON YOUR MIND</span>
+                            <span class="label">Data</span>
+                            <span class="value"><label id="data-morena">--</label></span>
                         </div>
                         <div class="info-row">
-                            <span class="label">Artista</span>
-                            <span class="value">INFORMATION SOCIETY</span>
+                            <span class="label">Hora</span>
+                            <span class="value"><label id="hora-morena">--</label></span>
                         </div>
                     </div>
                 </div>
@@ -304,6 +256,6 @@
     </div>
 
     <div class="tv-footer">DTS SYSTEM v2.6 • TRANSMISSÃO AO VIVO</div>
-
+    <script src="app.js"></script>
 </body>
 </html>
