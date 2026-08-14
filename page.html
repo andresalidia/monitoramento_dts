@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monitoramento DTS - Rádios</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&display=swap');
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #060913; 
+            color: #ffffff;
+            font-family: 'Courier Prime', Courier, monospace, sans-serif;
+            margin: 0;
+            padding: 2vh 2vw;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Título Principal para TV */
+        .header-title {
+            text-align: center;
+            font-size: 2.2vw;
+            font-weight: normal;
+            margin: 0 0 1.5vh 0;
+            letter-spacing: 2px;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+        }
+
+        .header-title span {
+            color: #4b72ef;
+        }
+
+        /* Container principal dimensionado para telas de TV (16:9) */
+        .monitor-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1.8vh;
+            max-width: 1700px;
+            width: 100%;
+            flex-grow: 1;
+            justify-content: center;
+        }
+
+        /* Linhas */
+        .row {
+            display: flex;
+            gap: 1.8vw;
+            width: 100%;
+        }
+
+        .row-top {
+            justify-content: space-between;
+        }
+
+        .row-bottom {
+            justify-content: space-between;
+        }
+
+        /* Estilo Profissional de Vídeo/Vidro Fosco sem bordas agressivas */
+        .card, .card-bottom {
+            background: rgba(255, 255, 255, 0.05); 
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.12); 
+            box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.6), 
+                        inset 0 1px 2px rgba(255, 255, 255, 0.1);
+            border-radius: 6px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* 3 Cards de cima */
+        .card {
+            padding: 1.4vw;
+            width: calc(33.333% - 1.2vw);
+        }
+
+        /* 2 Cards de baixo assimétricos e maiores */
+        .card-bottom {
+            padding: 1.8vw;
+            width: calc(50% - 1vw);
+        }
+
+        /* Títulos das Cidades */
+        .card-title {
+            text-align: center;
+            font-size: 1.3vw;
+            font-weight: bold;
+            margin-top: 0;
+            margin-bottom: 1.2vh;
+            letter-spacing: 1px;
+            color: #d0d7ff;
+        }
+
+        .card-bottom .card-title {
+            font-size: 1.6vw;
+            margin-bottom: 1.6vh;
+        }
+
+        /* Corpo do Card */
+        .card-body {
+            display: flex;
+            gap: 1.5vw;
+            align-items: center;
+            flex-grow: 1;
+        }
+
+        /* Capas de Álbum Otimizadas para TV */
+        .card-img {
+            width: 8.5vw;
+            height: 8.5vw;
+            object-fit: cover;
+            flex-shrink: 0;
+            border-radius: 4px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .card-bottom .card-img {
+            width: 11vw;
+            height: 11vw;
+        }
+
+        /* Informações de texto */
+        .card-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1vh;
+            flex-grow: 1;
+            justify-content: center;
+        }
+
+        .card-bottom .card-info {
+            gap: 1.4vh;
+        }
+
+        .info-row {
+            display: flex;
+            flex-direction: column;
+            gap: 0.2vh;
+        }
+
+        .info-row .label {
+            color: #8fa3ff;
+            font-size: 0.85vw;
+            font-weight: normal;
+            letter-spacing: 0.5px;
+        }
+
+        .card-bottom .info-row .label {
+            font-size: 1.05vw;
+        }
+
+        .info-row .value {
+            color: #ffffff;
+            font-size: 1.05vw;
+            font-weight: bold;
+            text-transform: uppercase;
+            word-break: break-word;
+            line-height: 1.2;
+        }
+
+        .card-bottom .info-row .value {
+            font-size: 1.35vw;
+        }
+
+        /* Rodapé de status discreto para TV */
+        .tv-footer {
+            font-size: 0.75vw;
+            color: rgba(255, 255, 255, 0.4);
+            letter-spacing: 1px;
+            margin-top: 1vh;
+        }
+    </style>
+</head>
+<body>
+
+    <h1 class="header-title">Monitoramento <span>DTS</span></h1>
+
+    <div class="monitor-container">
+        <!-- LINHA DE CIMA (3 Cards) -->
+        <div class="row row-top">
+            <!-- Sorriso -->
+            <div class="card">
+                <div class="card-title">Sorriso</div>
+                <div class="card-body">
+                    <img src="https://picsum.photos/seed/sorriso/300" alt="Capa" class="card-img">
+                    <div class="card-info">
+                        <div class="info-row">
+                            <span class="label">Status</span>
+                            <span class="value" style="color: #4ade80;"></span>
+                        </div>
+                        <div class="info-row">
+                            <span class="label">Música</span>
+                            <span class="value" style="font-size: 0.95vw;">Centro América FM Sorriso</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="label">Artista</span>
+                            <span class="value" style="font-size: 0.95vw;">Centro América FM Sorriso</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cáceres -->
+            <div class="card">
+                <div class="card-title">Cáceres</div>
+                <div class="card-body">
+                    <img src="https://picsum.photos/seed/caceres/300" alt="Capa" class="card-img">
+                    <div class="card-info">
+                        <div class="info-row">
+                            <span class="label">Status</span>
+                            <span class="value" style="color: #4ade80;">Playing...</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="label">Música</span>
+                            <span class="value">PLEASE FORGIVE ME</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="label">Artista</span>
+                            <span class="value">BRYAN ADAMS</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Rondonópolis -->
+            <div class="card">
+                <div class="card-title">Rondonópolis</div>
+                <div class="card-body">
+                    <img src="https://picsum.photos/seed/rondonopolis/300" alt="Capa" class="card-img">
+                    <div class="card-info">
+                        <div class="info-row">
+                            <span class="label">Status</span>
+                            <span class="value" style="color: #4ade80;">Playing...</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="label">Música</span>
+                            <span class="value">LUCKY</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="label">Artista</span>
+                            <span class="value" style="font-size: 0.95vw;">Jason Mraz / Colbie Caillat</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- LINHA DE BAIXO (2 Cards Assimétricos Maiores) -->
+        <div class="row row-bottom">
+            <!-- Cuiabá -->
+            <div class="card-bottom">
+                <div class="card-title">Cuiabá</div>
+                <div class="card-body">
+                    <img src="https://picsum.photos/seed/cuiaba/300" alt="Capa" class="card-img">
+                    <div class="card-info">
+                        <div class="info-row">
+                            <span class="label">Status</span>
+                            <span class="value" style="color: #4ade80;">Playing...</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="label">Música</span>
+                            <span class="value">DO YOU REMEMBER</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="label">Artista</span>
+                            <span class="value">PHIL COLLINS</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Morena -->
+            <div class="card-bottom">
+                <div class="card-title">Morena</div>
+                <div class="card-body">
+                    <img src="https://picsum.photos/seed/morena/300" alt="Capa" class="card-img">
+                    <div class="card-info">
+                        <div class="info-row">
+                            <span class="label">Status</span>
+                            <span class="value" style="color: #4ade80;">Playing...</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="label">Música</span>
+                            <span class="value">WHAT'S ON YOUR MIND</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="label">Artista</span>
+                            <span class="value">INFORMATION SOCIETY</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="tv-footer">DTS SYSTEM v2.6 • TRANSMISSÃO AO VIVO</div>
+
+</body>
+</html>
